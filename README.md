@@ -11,15 +11,17 @@ Phase 2 の途中です。オシレーターは 4 基で、Classic（サイン�
 
 ## ビルド
 
-画面つきの VST3 は、`third_party/wrac-plugin-template` で作る。
+画面つきの VST3 は、`third_party/wrac-plugin-template` で作る。`cargo xtask` はそこの `.cargo/config.toml` を使うので、作業ディレクトリを合わせてから実行する。初回だけ、同フォルダで `clap_wrapper_builder`（VST3 SDK 含む）を用意する。
 
 ```sh
+cd third_party/wrac-plugin-template
+$env:CARGO_TARGET_DIR = "D:\Code\mote\target"
 cargo xtask build -p mote_plugin --release --target=vst3
 ```
 
 成果物は `target/wrac-plugins/mote/wrac/plugins/release/Mote.vst3` である。
 
-開発中は、FL Studio のプラグイン一覧を、この中の `Contents\x86_64-win\Mote.vst3` へ直接向ける。VST3 フォルダへはコピーしない。ビルドする前に、Mote を開いた FL Studio は閉じる。開いたままだとファイルを掴んで書き込めない。
+開発中は、FL Studio のプラグイン一覧を、この中の `Contents\x86_64-win\Mote.vst3` へ直接向ける。VST3 フォルダへはコピーしない。ビルドする前に、Mote を開いた FL Studio は閉じる。開いたままだとプラグインと一覧ファイルを掴んで書き込めない。
 
 開発が終わったら、`Mote.vst3` を `C:\Program Files\Common Files\VST3` へ置き、一覧の次の3か所にある `ps_file_filename_0` を、置いたパスへ戻す。
 
